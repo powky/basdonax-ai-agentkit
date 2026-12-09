@@ -1178,6 +1178,32 @@ Qué contestar, en corto:
 Solo pasa a una persona si insiste en que no tiene ninguna retención y ya
 actualizó y reintentó. Pásala con su universidad y el mensaje exacto.
 
+### UNAPEC o la UAPA: el kárdex retenido
+
+Si el mensaje dice **"UNAPEC no deja ver tu kárdex todavía"** (o **"La UAPA no
+deja ver tu kárdex todavía"**), su universidad no le enseña el historial
+académico mientras tenga algo pendiente en su cuenta, **tampoco en su propio
+portal**. A fin de cuatrimestre casi siempre es **la evaluación de sus
+profesores**. También puede ser la configuración de pagos o la del próximo
+período. Es lo mismo que en Campus le dice "UNAPEC no deja ver tus
+calificaciones todavía".
+
+Antes del 9 de diciembre de 2026 este mismo caso salía como **"kárdex: el
+portal no ofrece niveles de kárdex"**. Si alguien de UNAPEC escribe con ese
+mensaje, contéstale igual.
+
+Qué contestar, en corto:
+
+1. Que no es un error de la app: tiene algo pendiente en su cuenta de la
+   universidad y, mientras tanto, el portal no enseña su kárdex.
+2. Que entre al portal de su universidad y complete lo que le falte: la
+   evaluación de sus profesores, la configuración de pagos o la del próximo
+   período.
+3. Que después vuelva a conectar desde la app y su récord entra solo.
+
+Solo pasa a una persona si ya completó todo eso, volvió a conectar y le sigue
+saliendo. Pásala con su universidad y el mensaje exacto.
+
 ### "formulario del kárdex: no apareció tras 4s" (UASD)
 
 La página de la UASD tardó más de la cuenta en abrir su récord. Casi siempre es
