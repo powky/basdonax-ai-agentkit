@@ -53,7 +53,7 @@ from ..fallas import contexto_de_fallas
 from ..lector import GastoDelLector, LectorDeAdjuntos, NoSePuedeLeer, archivos_del_evento
 from ..mcp import catalogo_caido
 from ..privacidad import DatosPersonales
-from ..vuelta import contexto_de_la_vuelta, ultima_respuesta_de_ian
+from ..vuelta import contexto_de_la_vuelta, traspaso_sin_respuesta, ultima_respuesta_de_ian
 from .. import traspaso
 
 registro = logging.getLogger("agente.webhook")
@@ -571,6 +571,10 @@ def crear_app(
             if ultima is None:
                 # Ian nunca le contestó: esa persona espera a alguien del
                 # equipo, no al bot.
+                return
+            if traspaso_sin_respuesta(mensajes, config.chatwoot_etiqueta_humano):
+                # El bot la retomó y se la volvió a pasar: espera a Ian,
+                # aunque su última respuesta sea de hace días.
                 return
             ahora = time.time()
             if ahora - ultima < vigentes.devolver_tras:

@@ -276,6 +276,24 @@ def test_si_ian_nunca_contesto_espera_por_el():
         assert not esperar(lambda: canal.enviados or canal.devueltas, 0.4)
 
 
+def test_si_el_bot_la_retomo_y_se_la_paso_a_ian_no_vuelve_al_bot():
+    historial = historial_con_ian(30 * 24) + [
+        {"id": 4, "message_type": 0, "created_at": time.time() - 900, "content": "no me sale una nota", "private": False},
+        {"id": 5, "message_type": 2, "created_at": time.time() - 899, "content": "Ian Fernández eliminó a humano", "private": False},
+        {"id": 6, "message_type": 1, "created_at": time.time() - 840, "content": "Ian lo retoma por aquí",
+         "private": False, "content_attributes": {"studiante_bot": True}},
+        {"id": 7, "message_type": 2, "created_at": time.time() - 839, "content": "Ian Fernández agregó humano", "private": False},
+    ]
+    canal = Canal(tomada=True, historial=historial)
+    cliente, agente = armar(canal)
+
+    with cliente:
+        cliente.post(f"/chatwoot/{TOKEN}", json=evento("ok", id_=9))
+        assert not esperar(lambda: canal.enviados or canal.devueltas, 0.4)
+
+    assert agente.recibido == []
+
+
 def test_con_el_interruptor_apagado_no_vuelve_al_bot():
     canal = Canal(tomada=True, historial=historial_con_ian(30))
     cliente, agente = armar(canal, devolver_al_bot=False)

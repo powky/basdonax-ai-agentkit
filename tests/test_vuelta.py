@@ -18,6 +18,7 @@ from agente.vuelta import (  # noqa: E402
     autores,
     cambio_de_etiqueta,
     contexto_de_la_vuelta,
+    traspaso_sin_respuesta,
     ultima_respuesta_de_ian,
 )
 
@@ -131,3 +132,45 @@ def test_desde_que_el_bot_marca_lo_que_sale_sin_marca_es_de_ian():
     antes = sale(MARCAS_DESDE - 60, "esto lo decía la etiqueta")
     antes["sender"] = {"id": 1, "type": "user"}
     assert ultima_respuesta_de_ian([antes]) is None
+
+
+def retomada_y_vuelta_a_pasar():
+    """Ian contestó hace semanas; la persona volvió, la retomó el bot y se la
+    volvió a pasar a Ian (lo que le pasó a una conversación el 9/12)."""
+    return [
+        entra(100, "me falta una materia"),
+        actividad(150, "Ian Fernández agregó humano"),
+        sale(200, "Ya la agregué."),
+        entra(5_000_000, "hola, ahora no me sale una nota"),
+        actividad(5_000_001, "Ian Fernández eliminó a humano"),
+        sale(5_000_060, "¿Me mandas una captura?", marca="studiante_bot"),
+        entra(5_000_100, "(captura)"),
+        sale(5_000_160, "Ian lo retoma por aquí", marca="studiante_bot"),
+        nota(5_000_161, "Revisar por qué no trae la nota."),
+        actividad(5_000_162, "Ian Fernández agregó humano"),
+    ]
+
+
+def test_si_el_bot_se_la_volvio_a_pasar_espera_a_ian():
+    assert traspaso_sin_respuesta(retomada_y_vuelta_a_pasar() + [entra(5_000_180, "ok")])
+
+
+def test_cuando_ian_contesta_el_traspaso_queda_atendido():
+    mensajes = retomada_y_vuelta_a_pasar() + [sale(5_100_000, "Ya lo arreglé.")]
+    assert not traspaso_sin_respuesta(mensajes)
+
+
+def test_la_etiqueta_que_pone_ian_al_contestar_no_es_un_traspaso():
+    mensajes = [
+        entra(100, "no me sale mi índice"),
+        sale(160, "¿De qué universidad eres?", marca="studiante_bot"),
+        entra(200, "UASD"),
+        sale(300, "Ya lo corregí.", marca="studiante_ian"),
+        actividad(301, "Ian Fernández agregó humano"),
+    ]
+    assert not traspaso_sin_respuesta(mensajes)
+
+
+def test_el_traspaso_de_siempre_no_cambia_la_regla():
+    # Sin respuesta de Ian todavía: lo cubre ultima_respuesta_de_ian (None).
+    assert ultima_respuesta_de_ian(traspasada()) is None

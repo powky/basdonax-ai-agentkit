@@ -8,7 +8,8 @@ las había contestado y la persona había vuelto a escribir.
 La regla ahora: si escribe **más de 24 horas después de la última respuesta
 de Ian**, la retoma el bot, con lo último que se habló como contexto. Si Ian
 nunca le contestó, sigue siendo suya: esa persona está esperando a alguien
-del equipo, no al bot.
+del equipo, no al bot. Lo mismo si el bot, después de retomarla, se la
+volvió a pasar a Ian y él no ha contestado (`traspaso_sin_respuesta`).
 
 El bot escribe con el usuario de Ian en Chatwoot, así que el remitente no los
 distingue. Lo que sí:
@@ -112,6 +113,32 @@ def ultima_respuesta_de_ian(mensajes: list[dict], etiqueta: str = "humano") -> i
     """Cuándo contestó Ian por última vez (segundos Unix), o None si nunca."""
     de_ian = [m.get("created_at") or 0 for quien, m in autores(mensajes, etiqueta) if quien == "ian"]
     return max(de_ian) if de_ian else None
+
+
+def traspaso_sin_respuesta(mensajes: list[dict], etiqueta: str = "humano") -> bool:
+    """El bot se la pasó a Ian después de su última respuesta y Ian no ha vuelto
+    a contestar.
+
+    Pasa cuando la retoma el bot (más de 24 horas después de Ian) y él mismo la
+    vuelve a pasar: la última respuesta de Ian sigue siendo la vieja, y sin esto
+    el siguiente «ok» de la persona la devolvía al bot y el traspaso se perdía.
+    Cuenta solo la etiqueta que se pone después de que habló el bot: la que se
+    pone cuando Ian contesta desde el admin no es un traspaso.
+    """
+    quien_es = {id(m): quien for quien, m in autores(mensajes, etiqueta)}
+    pendiente = hablo_el_bot = False
+    for m in sorted(mensajes, key=lambda x: (x.get("created_at") or 0, x.get("id") or 0)):
+        if _tipo(m) == ACTIVIDAD:
+            puso, _ = cambio_de_etiqueta(m.get("content") or "", etiqueta)
+            if puso and hablo_el_bot:
+                pendiente = True
+            continue
+        quien = quien_es.get(id(m))
+        if quien == "ian":
+            pendiente = hablo_el_bot = False
+        elif quien == "bot":
+            hablo_el_bot = True
+    return pendiente
 
 
 def contexto_de_la_vuelta(mensajes: list[dict], etiqueta: str = "humano", cuantos: int = 8) -> str:
