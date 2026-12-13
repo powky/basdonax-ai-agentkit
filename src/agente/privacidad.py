@@ -595,6 +595,15 @@ _MARCADOR = re.compile(
     rf"|(?<![A-Za-z0-9])\[?(?P<b>{_NOMBRES_DE_MARCADOR})_(?P<m>\d{{1,4}})\]?(?![A-Za-z0-9])",
     re.IGNORECASE,
 )
+# Una marca que el modelo se inventó sin número, a imitación de las nuestras:
+# "[SEGUNDO_NOMBRE]", "[APELLIDO]", "[NOMBRE_COMPLETO]", "[CORREO_DEL_ESTUDIANTE]".
+# Entre corchetes, en mayúsculas y con una de las palabras de dato adentro: así
+# no se lleva un "[PDF]" ni lo que escribe una persona.
+_LETRA_MAYUSCULA = r"A-ZÁÉÍÓÚÑÜ"
+_MARCADOR_SUELTO = re.compile(
+    rf"\[\s*(?=[{_LETRA_MAYUSCULA}0-9_ -]*?(?:{_NOMBRES_DE_MARCADOR.replace('NOMBRE', 'NOMBRE|APELLIDO')}))"
+    rf"[{_LETRA_MAYUSCULA}][{_LETRA_MAYUSCULA}0-9_ -]*\s*\]"
+)
 _ALIAS = {"NAME": "NOMBRE", "EMAIL": "CORREO", "PHONE": "TELEFONO", "USER": "USUARIO", "NUMBER": "NUMERO"}
 
 
@@ -809,9 +818,9 @@ class Mascara:
     def destapar(self, texto: str) -> str:
         """El texto con los datos reales en lugar de los marcadores.
 
-        Un marcador que el modelo inventó —uno que no existe en esta llamada—
-        se saca: no hay nada real que poner, y "[NOMBRE_7]" no le puede llegar
-        a la persona.
+        Un marcador que el modelo inventó —uno que no existe en esta llamada,
+        o uno sin número como "[SEGUNDO_NOMBRE]"— se saca: no hay nada real que
+        poner, y "[NOMBRE_7]" no le puede llegar a la persona.
         """
         if not isinstance(texto, str) or not texto:
             return texto
@@ -828,7 +837,9 @@ class Mascara:
             return real
 
         salida = _MARCADOR.sub(cambiar, texto)
-        return _prolijar(salida) if inventado else salida
+        # Lo que queda con forma de marca ya no tiene dato real detrás.
+        salida, sueltos = _MARCADOR_SUELTO.subn("", salida)
+        return _prolijar(salida) if inventado or sueltos else salida
 
     def destapar_valor(self, valor):
         if isinstance(valor, str):

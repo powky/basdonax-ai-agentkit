@@ -337,6 +337,28 @@ def test_un_marcador_inventado_no_le_llega_a_la_persona():
     assert mascara.destapar("Hola [NOMBRE_1], ¿cómo estás?") == "Hola Juan, ¿cómo estás?"
 
 
+def test_una_marca_sin_numero_tampoco_le_llega_a_la_persona():
+    """#1086: el modelo escribió "[NOMBRE_1] [SEGUNDO_NOMBRE]" y la segunda
+    salió tal cual por WhatsApp."""
+    mascara = Mascara([("NOMBRE", "Ingrid")])
+    mascara.tapar("Ingrid")
+
+    assert mascara.destapar("Hola [NOMBRE_1] [SEGUNDO_NOMBRE], ¿cómo estás?") == "Hola Ingrid, ¿cómo estás?"
+    assert mascara.destapar("[APELLIDO], te escribo por tu récord.") == "te escribo por tu récord."
+    assert mascara.destapar("Listo [NOMBRE_COMPLETO]. Tu correo [CORREO_DEL_ESTUDIANTE] quedó.") == (
+        "Listo. Tu correo quedó."
+    )
+    assert mascara.destapar("Hola [NOMBRE], [TELÉFONO] y [ NOMBRE ]") == "Hola, y"
+
+
+def test_lo_que_no_es_una_marca_queda_como_estaba():
+    mascara = Mascara([("NOMBRE", "Juan")])
+    mascara.tapar("Juan")
+
+    texto = "Manda el [PDF] o la captura [aquí]. Escribe [nombre] si quieres. [UASD] [INF-101]"
+    assert mascara.destapar(texto) == texto
+
+
 def test_el_prompt_del_sistema_no_se_tapa_por_forma_ni_por_nombres():
     """Lo escribe Ian: sus ejemplos tienen que quedar como están."""
     mascara = Mascara([("NOMBRE", "Domingo Ana"), ("CORREO", "domingo@gmail.com")])
