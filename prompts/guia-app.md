@@ -1236,8 +1236,10 @@ vuelva a traer.
 
 ### "Rechazó la conexión (error 403)" (UASD o UNICARIBE)
 
-El servidor de la universidad bloqueó la red desde donde se conectó. Que pruebe
-con datos móviles si estaba en WiFi, o al revés.
+La conexión que estaba usando no pudo abrir el portal. No es su cuenta. Que
+pruebe con datos móviles si estaba en WiFi, o al revés, y vuelva a tocar
+"Conectar". **Nunca digas que la universidad bloquea** a la persona, a su red
+ni a Studiante: di que desde esa conexión el portal no abrió.
 
 ### UNIBE: la evaluación docente
 
