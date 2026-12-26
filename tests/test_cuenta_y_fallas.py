@@ -91,6 +91,23 @@ def test_la_cuenta_verificada_en_renglones():
     assert "None" not in texto and "restricción" not in texto
 
 
+def test_las_notas_que_el_indice_no_suma():
+    carrera = dict(DIAGNOSTICO["enrollments"][0])
+    carrera["index"] = {
+        "value": 78.6, "creditsPassed": 39, "failedAttempts": 0,
+        "pending": {"name": "Segundo Semestre 2026", "credits": 14, "estimated": 82.68},
+    }
+    diag = dict(DIAGNOSTICO, enrollments=[carrera])
+    texto = redactar({"linked": True, "verified": True, "source": "app", "diagnosis": diag})
+    assert "todavía no suma sus notas de Segundo Semestre 2026 (14 créditos)" in texto
+    assert "≈ 82.68" in texto and "no la pases" in texto
+
+    # Sin el cálculo se dice que faltan notas, pero no se inventa un número.
+    carrera["index"]["pending"] = {"name": "Verano 2026", "credits": 3}
+    texto = redactar({"linked": True, "verified": True, "source": "app", "diagnosis": diag})
+    assert "todavía no suma sus notas de Verano 2026 (3 créditos)." in texto and "≈" not in texto
+
+
 def test_lo_que_no_se_explica():
     diag = dict(DIAGNOSTICO, blocked=True, chatBlocked=True, appCheck={"platform": "android", "code": "UNRECOGNIZED_VERSION", "lastAt": "2026-11-15T10:00:00Z"})
     texto = redactar({"linked": True, "verified": True, "source": "ian", "diagnosis": diag})

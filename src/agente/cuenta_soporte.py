@@ -103,6 +103,22 @@ def _numero(valor) -> str:
         return str(valor)
 
 
+def _notas_sin_sumar(pendiente: dict) -> str:
+    """Las notas que el índice oficial todavía no cuenta. Es la explicación de
+    casi todos los «mi índice es otro» de la UASD: no es un dato mal leído."""
+    texto = f"  Ese índice todavía no suma sus notas de {pendiente['name']}"
+    if pendiente.get("credits"):
+        texto += f" ({_numero(pendiente['credits'])} créditos)"
+    texto += "."
+    if pendiente.get("estimated"):
+        texto += (
+            f" Con esas notas le da ≈ {pendiente['estimated']:.2f}, y la app ya se lo "
+            "enseña al tocar el Índice en el Pensum, como cálculo de Studiante. Si el "
+            "índice que dice tener es ese, no hay nada dañado: explícaselo y no la pases."
+        )
+    return texto
+
+
 def redactar(datos: dict) -> str:
     """El diagnóstico en el idioma del modelo: renglones cortos, cada uno con
     lo que significa para la persona."""
@@ -147,6 +163,9 @@ def redactar(datos: dict) -> str:
             cuando = _fecha(indice.get("updatedAt"))
             texto += f" (al {cuando})." if cuando else "."
             lineas.append(texto)
+            pendiente = indice.get("pending")
+            if isinstance(pendiente, dict) and pendiente.get("name"):
+                lineas.append(_notas_sin_sumar(pendiente))
         elif c.get("active"):
             lineas.append("  Sin índice de su universidad: no ha leído su récord con esta carrera.")
 

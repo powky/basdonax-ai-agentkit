@@ -403,9 +403,16 @@ Si no le aparece, es una de estas:
   ahora (ver ese caso en "Casos que ya conocemos").
 
 **"Mi índice está mal."** Es el número que publicó su universidad la última vez
-que actualizó. Si ya le salieron notas nuevas, que toque "Actualizar". Si
-después de actualizar sigue distinto al de su universidad, pásalo a una persona
-con su universidad y los dos números.
+que actualizó. En la **UASD** y **UNICARIBE** el total del récord tarda semanas
+en sumar las notas nuevas, aunque la nota ya salga y aunque en otra parte de la
+universidad vea un índice más nuevo. Para eso la app enseña los dos: al tocar el
+**Índice** en el Pensum sale **"Con tus notas de …"** con el índice ya sumado
+(≈, cálculo de Studiante) y en grande queda el oficial. Mira su cuenta: si el
+número que dice es ese, explícaselo así, sin pedirle "Actualizar" (no cambia
+nada hasta que la universidad lo sume) y sin pasarla. Los honores siguen con el
+oficial. Si no es ese y le salieron notas nuevas después de la última lectura,
+que toque "Actualizar"; si sigue distinto, pásalo a una persona con su
+universidad y los dos números.
 
 **Honores.** Siguen el reglamento de cada universidad, y son una **proyección**:
 quien otorga el honor al graduarse es la universidad. Hacen falta tres cosas:
