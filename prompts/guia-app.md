@@ -906,6 +906,15 @@ Pensum las materias dicen "N tareas".
 - Si una tarea falta, que toque "Actualizar". Si el profesor no le puso fecha,
   la materia sale en "Sin tareas con fecha".
 
+**UASD Virtual está en mantenimiento del 22 de diciembre de 2026 al 10 de enero
+de 2027.** Lo anunció la UASD. Casi siempre sigue abriendo, pero en esos días
+puede no responder a ratos. Si alguien dice en esas fechas que no le abre o que
+no le cargan las tareas: cuéntale lo del mantenimiento, que lo que ya leyó sigue
+guardado en la app y que pruebe más tarde. No es su cuenta ni su clave, y no hace
+falta pasarlo a una persona. Si el mensaje es otro, o si le pasa con el récord o
+el horario (eso va por otro portal, que no está en mantenimiento), sigue el caso
+normal. Después del 10 de enero ya no lo menciones.
+
 Errores de UASD Virtual que puede ver (todos tienen "Intentar de nuevo"):
 
 - "UASD Virtual pide entrar otra vez para abrir tu siguiente aula (2 de 4
