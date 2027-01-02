@@ -1356,9 +1356,12 @@ su universidad que se lo desbloquee y volver a conectar después.
 La ISA cambió de sistema a finales de diciembre de 2026, y Studiante ya conecta
 con el nuevo desde el 31 de diciembre: se entra **con Google**, con el correo de
 la ISA. Si no le conectaba, que cierre la app del todo y la abra dos veces (así
-le entra la actualización) y que conecte otra vez. Puede que el índice no le
-llegue todavía: si ya lo tenía en la app, se queda el último; si no, sale "—".
-Si falla con esto hecho, pásalo a una persona con el texto del error.
+le entra la actualización) y que conecte otra vez. El sistema nuevo puede no
+traer el índice todavía. Si la app ya tenía uno oficial, se queda ese y, al
+tocar el **Índice**, sale aparte el cálculo con las notas nuevas (≈). Si nunca
+tuvo, la app lo calcula con la fórmula del reglamento de la ISA y lo dice ahí
+mismo ("Cálculo de Studiante"); cuando la ISA lo publique, con "Actualizar" sale
+el oficial. Si falla con esto hecho, pásalo a una persona con el texto del error.
 
 ### La evaluación docente en INTEC, PUCMM, IEESL y UCNE
 
