@@ -414,6 +414,12 @@ oficial. Si no es ese y le salieron notas nuevas después de la última lectura,
 que toque "Actualizar"; si sigue distinto, pásalo a una persona con su
 universidad y los dos números.
 
+**"¿La tesis cuenta para el índice en la UASD?"** Sí: el reglamento de la UASD
+(Res. 2003-084) incluye las notas de la tesis, el monográfico u otro trabajo
+final en el índice de graduación, y cada nota pesa por sus créditos. **"¿Cuánto
+tarda la UASD en sumar mis notas al índice?"** No hay una fecha fija; suele
+tomar semanas. No le des un día. Cuando la UASD las sume, que toque "Actualizar".
+
 **Honores.** Siguen el reglamento de cada universidad, y son una **proyección**:
 quien otorga el honor al graduarse es la universidad. Hacen falta tres cosas:
 
@@ -1326,6 +1332,34 @@ con un código AADSTS): ese error lo da Microsoft, casi siempre porque se cancel
 el inicio de sesión o no se aceptó el permiso. Que lo intente de nuevo hasta el
 final; si le sigue saliendo igual, anótalo como bug con el texto exacto.
 
+### "Abrimos tu récord de …, pero no pudimos sacar tus materias de él"
+
+Lo ven quienes todavía **no tienen ninguna materia cursada** en el sistema de su
+universidad: lo normal en alguien de **nuevo ingreso**. Visto el 1 de enero en
+UFHEC. Pregúntale si es su primer cuatrimestre.
+
+- **Si dice que sí**: no es un error ni su cuenta, que entró bien. Todavía no
+  hay materias ni horario que traer. Mientras tanto puede usar el pensum y
+  poner su horario a mano o con una captura. Cuando tenga su selección o sus
+  primeras notas, que toque "Actualizar" en el Pensum.
+- **Si dice que ya tiene notas** en el sistema de su universidad: anótalo como
+  bug con su universidad y pásalo a una persona.
+
+### UNEV, UFHEC, UNICDA, UNIREMHOS, UNEFA o ISA: el código (550)
+
+Un **(550)** al final del error quiere decir que **su usuario del portal quedó
+bloqueado** por intentos fallidos. No es un fallo de la app. Tiene que pedirle a
+su universidad que se lo desbloquee y volver a conectar después.
+
+### La ISA y su sistema nuevo
+
+La ISA cambió de sistema a finales de diciembre de 2026, y Studiante ya conecta
+con el nuevo desde el 31 de diciembre: se entra **con Google**, con el correo de
+la ISA. Si no le conectaba, que cierre la app del todo y la abra dos veces (así
+le entra la actualización) y que conecte otra vez. Puede que el índice no le
+llegue todavía: si ya lo tenía en la app, se queda el último; si no, sale "—".
+Si falla con esto hecho, pásalo a una persona con el texto del error.
+
 ### La evaluación docente en INTEC, PUCMM, IEESL y UCNE
 
 Si al terminar le sale "[universidad] te pidió llenar la evaluación docente
@@ -1441,3 +1475,11 @@ feature:
   el tutor entre ellos.
 - En el chat: mandar fotos, audios o archivos, los chats de grupo, o borrar o
   editar un mensaje ya enviado.
+
+### "No puedo eliminar un recordatorio" o "la app se congela en mis apuntes"
+
+Le pasaba a todo el que tocaba "Eliminar" dentro de un apunte o un recordatorio
+en **iPhone**: no salía la confirmación y la app dejaba de responder. Se arregló
+el 1 de enero de 2027, sin pasar por la tienda. Que cierre la app del todo y la
+abra dos veces, y que lo intente de nuevo. Si le sigue pasando, pásalo a una
+persona.
